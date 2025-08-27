@@ -6,7 +6,7 @@ import { Drawer, Button, IconBadge, Textarea, Input, Prompt, RadioGroup, Label, 
 import { User } from "@medusajs/icons"
 import CartItem from "./CartItem"
 // import testData from "../ProductSelector/testData.json"
-import { useAdminCreateDraftOrder, useUpdateLineItem, useDeleteLineItem, useUpdateCart, useCompleteCart, useAdminShippingOptions, useAdminRegion } from "medusa-react"
+import { useUpdateLineItem, useDeleteLineItem, useUpdateCart, useCompleteCart, useShippingOptions, useRegion } from "medusa-react"
 import Customer from "./Customer"
 import Medusa from "@medusajs/medusa-js"
 import { useContext, useEffect, useState } from "react"

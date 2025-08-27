@@ -2,7 +2,7 @@
 
 import MainMenu from "../components/mainMenu/MainMenu";
 import styles from "../styles/home.module.css"
-import { useAdminGetSession, useAdminRegions } from "medusa-react"
+import { useRegions } from "medusa-react"
 import { redirect } from 'next/navigation'
 import React, { useEffect, useState } from "react";
 import Header from "../components/header/Header";
@@ -13,21 +13,14 @@ import { useToast } from "@medusajs/ui"
 export const SearchContext = React.createContext({searchQuery:'', setSearchQuery: ()=>{}});
 export const ToasterContext = React.createContext({toast: ()=>{}});
 export default function Home() {
-  // This is the route protection logic. It's pretty slow so if there's some kind of middleware that can solve this it would be great.
-    const { user, isLoading } = useAdminGetSession()
-    useEffect(() => {
-      if (user === undefined && !isLoading) {
-        redirect('/login')
-      }
-    }, [isLoading])
+  // For POS, we don't need admin authentication - using store API
+  const [searchQuery, setSearchQuery] = useState('')
 
-    const [searchQuery, setSearchQuery] = useState('')
-
-    const { regions, regionsLoading } = useAdminRegions()
-    useEffect(() => {
-      if (regions) {
-        console.log("Regions:")
-        console.table(regions, ["id", "name"]);
+  const { regions, isLoading: regionsLoading } = useRegions()
+  useEffect(() => {
+    if (regions) {
+      console.log("Regions:")
+      console.table(regions, ["id", "name"]);
       }
     }, [regions, regionsLoading])
 
