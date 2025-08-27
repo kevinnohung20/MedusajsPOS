@@ -1,0 +1,3 @@
+Medusa Backent Deployment : 
+
+npx create-medusa-app@latest  --db-url postgres://postgres:tBr6xz6gN7xqLBHDNlG0JgKlkcUeWzxDbOQsjA8vL7Hz9xyMjynXojldUtFBXv1v@163.61.182.35:5432/postgres --seed
